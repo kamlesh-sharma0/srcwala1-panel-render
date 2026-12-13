@@ -1,0 +1,14 @@
+{
+  "name": "srcwala1-panel",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev-server.mjs",
+    "db:local": "node scripts/init-db.mjs",
+    "deploy": "wrangler pages deploy public --project-name srcwala1-panel"
+  },
+  "devDependencies": {
+    "wrangler": "^4.42.0"
+  }
+}

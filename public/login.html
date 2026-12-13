@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Login — SRCWALA1 Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body class="scanlines">
+  <nav class="nav">
+    <a class="brand" href="/index.html"><span class="dot"></span>SRC<span>WALA1</span></a>
+    <div class="nav-links">
+      <span id="navUser" class="nav-user"></span>
+      <a href="/register.html">REGISTER</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="center-narrow">
+      <div class="panel glow">
+        <div class="panel-head">
+          <h2>// <span>AUTH</span> LOGIN</h2>
+          <span class="badge active">secure</span>
+        </div>
+        <form id="loginForm" autocomplete="on">
+          <div class="field">
+            <label for="username">Username</label>
+            <input class="input" id="username" name="username" placeholder="srcwala" autocomplete="username" required minlength="3" maxlength="24" />
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" placeholder="••••••••" autocomplete="current-password" required minlength="6" />
+          </div>
+          <button class="btn btn-primary btn-block" id="submitBtn" type="submit">LOGIN</button>
+          <div class="err-text" id="err"></div>
+        </form>
+        <div class="divider"></div>
+        <p class="hint" style="text-align:center">
+          Account nahi hai? <a href="/register.html">Register karo</a>
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/login.js"></script>
+</body>
+</html>

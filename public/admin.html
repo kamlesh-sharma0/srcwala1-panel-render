@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin — SRCWALA1 Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body class="scanlines">
+  <nav class="nav">
+    <a class="brand" href="/index.html"><span class="dot"></span>SRC<span>WALA1</span></a>
+    <div class="nav-links">
+      <a href="/dashboard.html">DASHBOARD</a>
+      <a href="/admin.html">ADMIN</a>
+      <span id="navUser" class="nav-user"></span>
+      <a href="#" id="logoutBtn" class="btn btn-sm">LOGOUT</a>
+    </div>
+  </nav>
+
+  <main class="page wrap">
+    <div class="panel-head">
+      <h2>// <span>ADMIN</span> CONTROL</h2>
+      <span class="muted" style="font-size:11px">operator: <span id="adminName">—</span></span>
+    </div>
+
+    <div class="grid grid-3" style="margin-bottom:18px">
+      <div class="card stat"><div class="num" id="statTotal">—</div><div class="lbl">Total Keys</div></div>
+      <div class="card stat"><div class="num" id="statActive">—</div><div class="lbl">Active</div></div>
+      <div class="card stat"><div class="num" id="statUnused">—</div><div class="lbl">Unused</div></div>
+      <div class="card stat"><div class="num" id="statRevoked">—</div><div class="lbl">Revoked</div></div>
+      <div class="card stat"><div class="num" id="statDevices">—</div><div class="lbl">Devices</div></div>
+      <div class="card stat"><div class="num" id="statUsers">—</div><div class="lbl">Users</div></div>
+    </div>
+
+    <div class="grid grid-2" style="align-items:start">
+      <div class="panel glow">
+        <div class="panel-head"><h2>// <span>GENERATE</span> KEYS</h2></div>
+        <form id="genForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="genCount">How many</label>
+              <input class="input" id="genCount" type="number" min="1" max="200" value="5" required />
+            </div>
+            <div class="field">
+              <label for="genPrefix">Prefix</label>
+              <input class="input" id="genPrefix" value="SW1" maxlength="6" />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="genDays">Days valid</label>
+              <input class="input" id="genDays" type="number" min="1" max="3650" value="30" required />
+            </div>
+            <div class="field">
+              <label for="genDevices">Phones per key</label>
+              <select class="input" id="genDevices">
+                <option value="1">1 phone</option>
+                <option value="2">2 phones</option>
+                <option value="3" selected>3 phones</option>
+                <option value="5">5 phones</option>
+                <option value="10">10 phones</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="genPlan">Plan label</label>
+            <input class="input" id="genPlan" value="Standard" maxlength="40" />
+          </div>
+          <button class="btn btn-primary btn-block" id="genBtn" type="submit">GENERATE KEYS</button>
+        </form>
+      </div>
+
+      <div class="panel" id="codeOut" hidden>
+        <div class="panel-head">
+          <h2>// <span>OUTPUT</span></h2>
+          <button class="btn btn-sm" id="copyAllBtn">COPY ALL</button>
+        </div>
+        <p class="hint" id="codeOutTitle" style="margin-top:0;margin-bottom:12px"></p>
+        <div id="codeOutBody" style="max-height:330px;overflow:auto"></div>
+      </div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head">
+        <h2>// <span>KEYS</span></h2>
+        <div class="actions" style="align-items:center">
+          <input class="input" id="searchInput" placeholder="search code…" style="width:180px" />
+          <select class="input" id="statusFilter" style="width:150px">
+            <option value="">All status</option>
+            <option value="unused">Unused</option>
+            <option value="active">Active</option>
+            <option value="revoked">Revoked</option>
+          </select>
+        </div>
+      </div>
+      <div id="keysTable"><div class="loading">loading keys…</div></div>
+    </div>
+
+    <div class="panel" style="margin-top:18px">
+      <div class="panel-head"><h2>// <span>USERS</span></h2></div>
+      <div id="usersTable"><div class="loading">loading users…</div></div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SRCWALA1 // BGMI Panel — Private License Keys</title>
+  <meta name="description" content="SRCWALA1 panel — private BGMI license keys, device lock, instant activation aur auto expiry. Ek key, limited phones." />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body class="scanlines">
+  <nav class="nav">
+    <a class="brand" href="/index.html"><span class="dot"></span>SRC<span>WALA1</span></a>
+    <div class="nav-links">
+      <a href="#features" class="hide-sm">FEATURES</a>
+      <a href="#how" class="hide-sm">HOW IT WORKS</a>
+      <a href="#api" class="hide-sm">API</a>
+      <span id="navUser" class="nav-user"></span>
+      <span id="navAuth">
+        <a href="/login.html">LOGIN</a>
+        <a class="btn btn-primary btn-sm" href="/register.html" style="margin-left:10px">GET KEY</a>
+      </span>
+    </div>
+  </nav>
+
+  <header class="hero">
+    <canvas id="matrix"></canvas>
+    <div class="wrap hero-inner">
+      <span class="eyebrow"><span class="dot" style="width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block"></span> SYSTEM ONLINE · V1.0</span>
+      <h1 class="title">BGMI PANEL<br /><span class="glitch">LICENSE CONTROL</span></h1>
+      <p class="lead">
+        Private keys, device lock aur auto expiry — sab ek jagah.
+        Ek key sirf utne hi phones pe chalegi jitne tumne set kiye hain. Koi sharing, koi leak nahi.
+      </p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="/register.html">CREATE ACCOUNT</a>
+        <a class="btn" href="/login.html">REDEEM KEY</a>
+      </div>
+
+      <div class="grid grid-2" style="margin-top:46px;align-items:start">
+        <div class="term">
+          <div class="term-bar"><i></i><i></i><i></i><span>srcwala1@panel:~</span></div>
+          <div class="term-body">
+            <div><span class="p">$</span> ./panel --status</div>
+            <div class="ok">[ok] edge workers: online</div>
+            <div class="ok">[ok] keys engine: active</div>
+            <div class="dim">[..] device lock: 1 – 5 phones per key</div>
+            <div><span class="p">$</span> key redeem <span class="dim">SW1-****-****-****</span></div>
+            <div class="ok">[ok] license bound → user: srcwala</div>
+            <div class="ok">[ok] devices: 2 / 3 used</div>
+            <div class="dim">[..] expires in 30 days</div>
+            <div><span class="p">$</span> <span class="flicker">_</span></div>
+          </div>
+        </div>
+
+        <div class="grid grid-2" style="gap:12px">
+          <div class="card stat"><div class="num" id="liveKeys">—</div><div class="lbl">Active Keys</div></div>
+          <div class="card stat"><div class="num" id="liveDevices">—</div><div class="lbl">Devices</div></div>
+          <div class="card stat"><div class="num" id="liveUsers">—</div><div class="lbl">Users</div></div>
+          <div class="card stat"><div class="num">24/7</div><div class="lbl">Uptime</div></div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <section id="features" class="wrap section">
+    <div class="panel-head" style="margin-bottom:22px">
+      <h2>// <span>FEATURES</span></h2>
+      <span class="muted" style="font-size:11px">BUILT FOR PRIVATE USE</span>
+    </div>
+    <div class="grid grid-4">
+      <div class="card glow">
+        <div class="ico">⌘</div>
+        <h3>Device Lock</h3>
+        <p>Har key pe max phones set hota hai. Limit cross → auto block, admin reset kar sakta hai.</p>
+      </div>
+      <div class="card glow">
+        <div class="ico">⏳</div>
+        <h3>Auto Expiry</h3>
+        <p>Redeem hote hi timer start. Din khatam, key dead. Koi manual kaam nahi.</p>
+      </div>
+      <div class="card glow">
+        <div class="ico">⚡</div>
+        <h3>Instant Verify</h3>
+        <p>Mod ek API call se key check karta hai — milliseconds me valid/invalid.</p>
+      </div>
+      <div class="card glow">
+        <div class="ico">🛡</div>
+        <h3>Admin Control</h3>
+        <p>Bulk key generate, revoke, extend, device reset — sab dashboard se.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="how" class="wrap section">
+    <div class="panel-head" style="margin-bottom:22px">
+      <h2>// <span>HOW IT WORKS</span></h2>
+    </div>
+    <div class="grid grid-3">
+      <div class="card">
+        <div class="badge active" style="margin-bottom:12px">STEP 01</div>
+        <h3>Account banao</h3>
+        <p>Username + password. Email ki zaroorat nahi.</p>
+      </div>
+      <div class="card">
+        <div class="badge active" style="margin-bottom:12px">STEP 02</div>
+        <h3>Key redeem karo</h3>
+        <p>Admin se mili key dashboard me daalo — license account se bind ho jayegi.</p>
+      </div>
+      <div class="card">
+        <div class="badge active" style="margin-bottom:12px">STEP 03</div>
+        <h3>Phone pe chalao</h3>
+        <p>Mod khulte hi key verify hoti hai aur device limit ke andar count hoti hai.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="api" class="wrap section">
+    <div class="panel-head" style="margin-bottom:22px">
+      <h2>// <span>MOD INTEGRATION</span></h2>
+      <span class="muted" style="font-size:11px">DEV DOCS</span>
+    </div>
+    <div class="grid grid-2">
+      <div class="term">
+        <div class="term-bar"><i></i><i></i><i></i><span>POST /api/verify</span></div>
+        <div class="term-body">
+          <div class="dim">{</div>
+          <div>&nbsp;&nbsp;"key": "SW1-ABCD-EFGH-JKLM",</div>
+          <div>&nbsp;&nbsp;"device_id": "unique-android-id",</div>
+          <div>&nbsp;&nbsp;"model": "Pixel 7"</div>
+          <div class="dim">}</div>
+          <div style="margin-top:10px"><span class="p">→</span> <span class="ok">{ "valid": true, "days_left": 30, "devices_used": 1, "max_devices": 3 }</span></div>
+          <div><span class="p">→</span> <span class="err">{ "valid": false, "reason": "DEVICE_LIMIT" }</span></div>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Response codes</h3>
+        <p style="margin-bottom:12px">Mod ko sirf <b style="color:var(--green)">valid</b> field dekhna hai.</p>
+        <ul class="device-list" style="margin-top:0">
+          <li><span>KEY_NOT_FOUND</span><span class="muted">404</span></li>
+          <li><span>NOT_REDEEMED</span><span class="muted">403</span></li>
+          <li><span>REVOKED / EXPIRED</span><span class="muted">403</span></li>
+          <li><span>DEVICE_LIMIT</span><span class="muted">403</span></li>
+        </ul>
+        <p class="hint" style="margin-top:12px">HWID = tumhare mod ka device identifier. Panel use store karta hai, dobara wahi ID → valid.</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap section" style="padding-top:0">
+    <div class="card glow" style="text-align:center;padding:38px 22px">
+      <h3 style="font-size:20px;margin-bottom:8px">Key ready hai?</h3>
+      <p style="margin-bottom:20px">Login karo, redeem karo, chalu karo.</p>
+      <a class="btn btn-primary" href="/login.html">ENTER PANEL</a>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <div class="wrap">
+      SRCWALA1 PANEL © <span id="year"></span> · private license system ·
+      <a href="/login.html">login</a>
+    </div>
+  </footer>
+
+  <script type="module" src="/assets/landing.js"></script>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+node_modules/
+data/
+.wrangler/
+dev.log
+dev.pid
+*.db
+*.db-journal
+.DS_Store

@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard — SRCWALA1 Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body class="scanlines">
+  <nav class="nav">
+    <a class="brand" href="/index.html"><span class="dot"></span>SRC<span>WALA1</span></a>
+    <div class="nav-links">
+      <a href="/dashboard.html">DASHBOARD</a>
+      <a href="/admin.html" class="hide-sm">ADMIN</a>
+      <span id="navUser" class="nav-user"></span>
+      <a href="#" id="logoutBtn" class="btn btn-sm">LOGOUT</a>
+    </div>
+  </nav>
+
+  <main class="page wrap">
+    <div class="panel-head">
+      <h2>// <span>MY</span> PANEL</h2>
+      <span class="muted" style="font-size:11px">LICENSE &amp; DEVICES</span>
+    </div>
+
+    <section id="redeemPanel" hidden>
+      <div class="grid grid-2" style="align-items:start">
+        <div class="panel glow">
+          <div class="panel-head"><h2>// <span>REDEEM</span> KEY</h2></div>
+          <form id="redeemForm">
+            <div class="field">
+              <label for="keyInput">License key</label>
+              <input class="input" id="keyInput" placeholder="SW1-XXXX-XXXX-XXXX" autocomplete="off" spellcheck="false" required />
+              <div class="hint">Admin se mili key yahan paste karo.</div>
+            </div>
+            <button class="btn btn-primary btn-block" id="redeemBtn" type="submit">REDEEM KEY</button>
+            <div class="err-text" id="redeemErr"></div>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="ico">?</div>
+          <h3>Key kaise use karein</h3>
+          <p>
+            1. Account banao<br />
+            2. Key redeem karo<br />
+            3. Mod khulo — key auto verify hogi<br /><br />
+            Har key limited phones pe chalti hai. Limit ke baad naya phone block ho jayega.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section id="keysPanel" hidden>
+      <div id="keysList" class="grid" style="gap:16px"></div>
+      <div class="card" style="margin-top:16px">
+        <h3>Mod se verify</h3>
+        <p>Mod ke andar ye call add karo — <span class="kbd">POST /api/verify</span> with <span class="kbd">key</span> + <span class="kbd">device_id</span>.</p>
+        <p class="hint" style="margin-top:8px">Response me <b style="color:var(--green)">valid: true</b> aaya to mod chalu, warna access deny.</p>
+      </div>
+    </section>
+  </main>
+
+  <script type="module" src="/assets/dashboard.js"></script>
+</body>
+</html>

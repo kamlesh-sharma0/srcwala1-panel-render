@@ -1,0 +1,13 @@
+name = "srcwala1-panel"
+compatibility_date = "2026-01-01"
+pages_build_output_dir = "public"
+
+# Cloudflare Pages + Functions + D1
+# database_id: `wrangler d1 create srcwala1-db` ke output se yahan paste karo
+[[d1_databases]]
+binding = "DB"
+database_name = "srcwala1-db"
+database_id = "REPLACE_WITH_D1_ID"
+
+[vars]
+ADMIN_USERNAME = "srcwala"

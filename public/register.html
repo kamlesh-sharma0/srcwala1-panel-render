@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Register — SRCWALA1 Panel</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/theme.css" />
+</head>
+<body class="scanlines">
+  <nav class="nav">
+    <a class="brand" href="/index.html"><span class="dot"></span>SRC<span>WALA1</span></a>
+    <div class="nav-links">
+      <span id="navUser" class="nav-user"></span>
+      <a href="/login.html">LOGIN</a>
+    </div>
+  </nav>
+
+  <main class="page">
+    <div class="center-narrow">
+      <div class="panel glow">
+        <div class="panel-head">
+          <h2>// <span>NEW</span> ACCOUNT</h2>
+          <span class="badge active">no email needed</span>
+        </div>
+        <form id="registerForm" autocomplete="on">
+          <div class="field">
+            <label for="username">Username</label>
+            <input class="input" id="username" name="username" placeholder="srcwala" autocomplete="username" required minlength="3" maxlength="24" pattern="[A-Za-z0-9_.\-]{3,24}" />
+            <div class="hint">3–24 characters · letters, numbers, _ . -</div>
+          </div>
+          <div class="field">
+            <label for="password">Password</label>
+            <input class="input" id="password" name="password" type="password" placeholder="min 6 characters" autocomplete="new-password" required minlength="6" />
+          </div>
+          <div class="field">
+            <label for="confirm">Confirm password</label>
+            <input class="input" id="confirm" name="confirm" type="password" placeholder="dobara likho" autocomplete="new-password" required minlength="6" />
+          </div>
+          <button class="btn btn-primary btn-block" id="submitBtn" type="submit">CREATE ACCOUNT</button>
+          <div class="err-text" id="err"></div>
+        </form>
+        <div class="divider"></div>
+        <p class="hint" style="text-align:center">
+          Pehla account automatically <b style="color:var(--green)">admin</b> hota hai.
+        </p>
+      </div>
+    </div>
+  </main>
+
+  <script type="module" src="/assets/register.js"></script>
+</body>
+</html>
