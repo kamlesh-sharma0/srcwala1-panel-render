@@ -76,7 +76,7 @@ liye apna `.xyz`/`.com` lena better hai (~$1-2 first year).
 ## 2b. Render + Neon (production deploy)
 
 Source: GitHub `kamlesh-sharma0/srcwala1-panel-render` · Render web service `srcwala1-panel` ·
-Neon project `spring-frog-34382960` (Singapore, branch `main`) · live URL neeche.
+Neon project `spring-frog-34382960` (Singapore, branch `main`) · live: **https://srcwala1-panel.onrender.com** · Render service `srv-dcjppsrncjis73aps2r0`.
 
 Server `server.mjs` = Node HTTP + `pg` pool. Ye existing Pages Functions ko D1-style `env.DB`
 deti hai (SQL `?` → `$n`, `COLLATE NOCASE` → `lower()`, `datetime('now', ...)` → `now() + interval`).
@@ -108,7 +108,7 @@ baaki pushes me DB touch nahi karna (data bacha rehta hai).
 Mod start hone par ek hi call karni hai:
 
 ```
-POST https://srcwala1-panel.pages.dev/api/verify
+POST https://srcwala1-panel.onrender.com/api/verify
 Content-Type: application/json
 
 { "key": "SW1-ABCD-EFGH-JKLM", "device_id": "<unique device id>", "model": "Pixel 7" }
