@@ -1,5 +1,9 @@
 # SRCWALA1 PANEL
 
+> ⚠️ 2026-12-20 se `kamlesh-vip` Render service is repo ki jagah `KAMLESH-VIP-PANEL-RENDER`
+> (purana PHP panel) deploy kar raha hai — `https://kamlesh-vip.onrender.com` ab purana
+> KAMLESH VIP PANEL dikhati hai. Ye repo/source abhi kahin live nahi hai (backup ke liye rakha hai).
+
 BGMI license panel — username/password login, key redeem, device-limit (kitne phone pe chalegi),
 expiry countdown, admin dashboard (bulk key generate, revoke, extend, device reset).
 
