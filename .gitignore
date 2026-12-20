@@ -6,3 +6,7 @@ dev.pid
 *.db
 *.db-journal
 .DS_Store
+output/
+preview/
+tools/
+tunnel.log

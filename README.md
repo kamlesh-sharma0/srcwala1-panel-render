@@ -3,7 +3,10 @@
 BGMI license panel — username/password login, key redeem, device-limit (kitne phone pe chalegi),
 expiry countdown, admin dashboard (bulk key generate, revoke, extend, device reset).
 
-Stack: **Cloudflare Pages + Pages Functions + D1** (sab free tier) · zero build step · dark hacker UI.
+Stack: **Render + Node + Neon Postgres** (live) · Cloudflare Pages + D1 bhi supported · zero build step · dark hacker UI.
+
+> Live (Render/Neon): `server.mjs` poori `functions/` + `lib/` ko bina badle chalata hai —
+> sirf `env.DB` Cloudflare D1 ki jagah Neon (Postgres) se aata hai. Deploy details neeche section 2b me.
 
 ---
 
@@ -69,6 +72,36 @@ Site live: `https://srcwala1-panel.pages.dev`
 liye apna `.xyz`/`.com` lena better hai (~$1-2 first year).
 
 ---
+
+## 2b. Render + Neon (production deploy)
+
+Source: GitHub `kamlesh-sharma0/srcwala1-panel-render` · Render web service `srcwala1-panel` ·
+Neon project `spring-frog-34382960` (Singapore, branch `main`) · live URL neeche.
+
+Server `server.mjs` = Node HTTP + `pg` pool. Ye existing Pages Functions ko D1-style `env.DB`
+deti hai (SQL `?` → `$n`, `COLLATE NOCASE` → `lower()`, `datetime('now', ...)` → `now() + interval`).
+Function/lib code same hi hai — local dev (SQLite) aur production (Neon) dono chalte hain.
+
+```
+npm install
+DATABASE_URL="postgres://...neon.tech/neondb?sslmode=require" npm run db:neon   # pehli baar
+DATABASE_URL="..." SESSION_SECRET="<random>" npm start                          # local: :10000
+```
+
+Render service settings (API se banaya gaya tha):
+
+| Setting | Value |
+|---|---|
+| Runtime / plan / region | Node · free · Singapore |
+| Build command | `npm install --omit=dev` |
+| Start command | `node server.mjs` |
+| Health check | `/api/health` |
+| Env vars | `DATABASE_URL` (Neon pooled URI), `SESSION_SECRET`, `ADMIN_USERNAME=srcwala` |
+
+Render auto-deploy kabhi-kabhi nahi uthata — isliye push ke baad manual trigger karo:
+`POST https://api.render.com/v1/services/<serviceId>/deploys` body `{"clearCache":"clear"}`
+(Authorization: Bearer `<Render API key>`). Schema sirf pehli baar `db:neon` se daala —
+baaki pushes me DB touch nahi karna (data bacha rehta hai).
 
 ## 3. Mod integration
 
